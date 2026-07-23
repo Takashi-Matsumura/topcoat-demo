@@ -7,8 +7,13 @@ Topcoat は Rust 製の full-stack フレームワークで、サーバー側で
 
 ## 内容
 
-`src/main.rs` で `"/"` にアクセスすると、画面中央に "Hello, World!" を表示し、
-画面下部にこの `main.rs` 自身のソースコードを埋め込んで表示します。
+`src/main.rs` に複数のページをまとめています。どのページも画面下部に
+この `main.rs` 自身のソースコードを埋め込んで表示します。
+
+- `/` — 画面中央に "Hello, World!" を表示するだけの Hello World ページ
+- `/button` — クリックのたびにカウントアップするボタンコンポーネントのサンプル。
+  `signal` と `@click=$(...)` によるクライアント側リアクティビティ（サーバー
+  通信なしの状態更新）を実演します。
 
 ## 必要なもの
 
@@ -33,3 +38,4 @@ topcoat dev
 
 - [Topcoat README](https://github.com/tokio-rs/topcoat)
 - [Getting started](https://github.com/tokio-rs/topcoat/blob/main/crates/topcoat/docs/getting_started.md)
+- [Runtime（signal / `$(...)` / イベントハンドラ）](https://docs.rs/topcoat/latest/topcoat/runtime/index.html)
