@@ -34,6 +34,10 @@ topcoat dev
 
 `cargo run` でも起動できますが、ホットリロードは効きません。
 
+## ドキュメント
+
+- [Next.js スタック vs Topcoat 比較レポート](docs/nextjs-vs-topcoat.md)
+
 ## 参考
 
 - [Topcoat README](https://github.com/tokio-rs/topcoat)
