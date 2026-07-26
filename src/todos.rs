@@ -1,5 +1,6 @@
 use std::sync::Mutex;
 
+use serde::Serialize;
 use topcoat::{
     Result,
     context::{Cx, app_context},
@@ -12,10 +13,10 @@ use crate::layout::source_view;
 
 const SOURCE: &str = include_str!("todos.rs");
 
-#[derive(Clone)]
-struct Todo {
-    id: u64,
-    title: String,
+#[derive(Clone, Serialize)]
+pub(crate) struct Todo {
+    pub(crate) id: u64,
+    pub(crate) title: String,
 }
 
 struct TodoStoreState {
@@ -36,7 +37,7 @@ impl TodoStore {
         }))
     }
 
-    fn list(&self) -> Vec<Todo> {
+    pub(crate) fn list(&self) -> Vec<Todo> {
         self.0.lock().unwrap().todos.clone()
     }
 
@@ -103,6 +104,7 @@ async fn todos_page() -> Result {
                 })>"追加"</button>
             </div>
             todos_list(version: $(version.get()))
+            <p>"同じ一覧を "<a href="/api/todos">"JSON API (#[route] + Json<T>)"</a>" でも取得できます"</p>
         </div>
         source_view(source: SOURCE)
     }
