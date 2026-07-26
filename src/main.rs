@@ -3,6 +3,7 @@ mod button;
 mod form;
 mod home;
 mod layout;
+mod streaming;
 mod todos;
 
 use topcoat::{

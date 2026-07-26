@@ -112,6 +112,24 @@ pub(crate) const STYLE: &str = r#"
         border: 1px solid #ddd;
         border-radius: 0.375rem;
     }
+    .streaming-note {
+        width: min(32rem, 90vw);
+        color: #555;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+    .streaming-box {
+        width: min(32rem, 90vw);
+        min-height: 4rem;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 0.5rem;
+        background: #fafafa;
+    }
+    .streaming-controls {
+        display: flex;
+        gap: 0.5rem;
+    }
 "#;
 
 struct NavItem {
@@ -124,6 +142,7 @@ const NAV_ITEMS: &[NavItem] = &[
     NavItem { url: "/button", label: "button" },
     NavItem { url: "/form", label: "form" },
     NavItem { url: "/todos", label: "todos" },
+    NavItem { url: "/streaming", label: "streaming" },
 ];
 
 #[component]
