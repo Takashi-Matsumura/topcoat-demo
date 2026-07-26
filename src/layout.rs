@@ -60,6 +60,76 @@ pub(crate) const STYLE: &str = r#"
         font-size: 0.85rem;
         box-sizing: border-box;
     }
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: min(24rem, 90vw);
+    }
+    .contact-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    .contact-form input {
+        font-size: 1rem;
+        padding: 0.5rem;
+        border-radius: 0.375rem;
+        border: 1px solid #ccc;
+    }
+    .error {
+        color: #c00;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+    .success {
+        color: #0a7a2f;
+        margin: 0;
+    }
+    .todo-form {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .todo-form input {
+        font-size: 1rem;
+        padding: 0.5rem;
+        border-radius: 0.375rem;
+        border: 1px solid #ccc;
+    }
+    .todo-list {
+        list-style: none;
+        padding: 0;
+        width: min(24rem, 90vw);
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .todo-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 0.375rem;
+    }
+    .streaming-note {
+        width: min(32rem, 90vw);
+        color: #555;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+    .streaming-box {
+        width: min(32rem, 90vw);
+        min-height: 4rem;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 0.5rem;
+        background: #fafafa;
+    }
+    .streaming-controls {
+        display: flex;
+        gap: 0.5rem;
+    }
 "#;
 
 struct NavItem {
@@ -70,6 +140,9 @@ struct NavItem {
 const NAV_ITEMS: &[NavItem] = &[
     NavItem { url: "/", label: "hello" },
     NavItem { url: "/button", label: "button" },
+    NavItem { url: "/form", label: "form" },
+    NavItem { url: "/todos", label: "todos" },
+    NavItem { url: "/streaming", label: "streaming" },
 ];
 
 #[component]
