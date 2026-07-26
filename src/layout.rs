@@ -60,6 +60,32 @@ pub(crate) const STYLE: &str = r#"
         font-size: 0.85rem;
         box-sizing: border-box;
     }
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: min(24rem, 90vw);
+    }
+    .contact-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    .contact-form input {
+        font-size: 1rem;
+        padding: 0.5rem;
+        border-radius: 0.375rem;
+        border: 1px solid #ccc;
+    }
+    .error {
+        color: #c00;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+    .success {
+        color: #0a7a2f;
+        margin: 0;
+    }
 "#;
 
 struct NavItem {
@@ -70,6 +96,7 @@ struct NavItem {
 const NAV_ITEMS: &[NavItem] = &[
     NavItem { url: "/", label: "hello" },
     NavItem { url: "/button", label: "button" },
+    NavItem { url: "/form", label: "form" },
 ];
 
 #[component]
