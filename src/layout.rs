@@ -86,6 +86,32 @@ pub(crate) const STYLE: &str = r#"
         color: #0a7a2f;
         margin: 0;
     }
+    .todo-form {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .todo-form input {
+        font-size: 1rem;
+        padding: 0.5rem;
+        border-radius: 0.375rem;
+        border: 1px solid #ccc;
+    }
+    .todo-list {
+        list-style: none;
+        padding: 0;
+        width: min(24rem, 90vw);
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .todo-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 0.375rem;
+    }
 "#;
 
 struct NavItem {
@@ -97,6 +123,7 @@ const NAV_ITEMS: &[NavItem] = &[
     NavItem { url: "/", label: "hello" },
     NavItem { url: "/button", label: "button" },
     NavItem { url: "/form", label: "form" },
+    NavItem { url: "/todos", label: "todos" },
 ];
 
 #[component]
