@@ -218,10 +218,11 @@ label, progress, select, spinner, switch, textarea
 
 **しかし「Vercel AI SDK の `useChat` に相当するもの」は Rust エコシステムに存在しません。** ストリーム状態管理・自動再描画・エラー時リトライ・楽観的 UI といった部分は自前実装が必要です。
 
-さらに Topcoat 側の制約が重なります。**Topcoat には Server-Sent Events（SSE）が実装されていません**（README ロードマップに未着手項目として記載）。トークンストリーミング UI を作る現実的な選択肢は次の2つです:
+さらに Topcoat 側の制約が重なります。**Topcoat には Server-Sent Events（SSE）も WebSocket も実装されていません**（README ロードマップに両方が未着手項目として記載。vendored クレートを実際に検証しても、公開 API としての実装は見つかりませんでした）。したがってトークンストリーミング UI を作る現実的な選択肢は実質1つです:
 
-1. Topcoat に実装済みの **WebSocket** 機能を使う
-2. `tower` feature で **axum::Router をサブルートとしてマウント**し、そこで `axum::response::sse::Sse` を使う（[tower.md](https://github.com/tokio-rs/topcoat/blob/main/crates/topcoat-router/docs/tower.md) に「既存アプリを1ルートずつ移行する典型構成」として明記されている）
+`tower` feature で **axum::Router をサブルートとしてマウント**し、そこで `axum::response::sse::Sse` を使う（[tower.md](https://github.com/tokio-rs/topcoat/blob/main/crates/topcoat-router/docs/tower.md) に「既存アプリを1ルートずつ移行する典型構成」として明記されている）。
+
+補足として、`topcoat_router::Body::new` は `http_body::Body<Data = Bytes> + Send + 'static` を受け取れるため、chunked HTTP 配信自体は Topcoat のルーティング層だけでも可能です。ただし SSE のようなフレーミングは自分で実装する必要があり、受け取ったストリームを DOM に流し込むクライアント側プリミティブ（`EventSource` 相当）も存在しないため、実用上は axum マウントに頼ることになります。
 
 判定: 🟡 LLM 呼び出し自体は問題ないが、**ストリーミング UI（チャット画面の見た目や状態管理）は Vercel AI SDK 相当がなく丸ごと自前実装**になります。
 
@@ -310,7 +311,7 @@ Topcoat の設計思想自体は的確です。tokio-rs 公式であること、
 2. 判断材料として、以下を含む**小さな PoC** を作る:
    - 1テーブルの CRUD + Toasty + PostgreSQL + マイグレーション（`src/bin/cli.rs` の自作コストを実測する）
    - Topcoat UI の button/input/card を使い、table・dialog・toast 相当を自作してみる（不足コストの実測）
-   - Ollama への1回の問い合わせを、WebSocket または axum マウント + SSE でストリーミング表示してみる
+   - Ollama への1回の問い合わせを、axum マウント + SSE でストリーミング表示してみる（Topcoat 単体には WebSocket も SSE もない）
    - `topcoat dev` のビルドループを実際に数十回試し、体感速度を確認する
 3. **6〜12ヶ月後に再評価する**。特に以下のロードマップ項目が埋まれば評価は大きく変わります: Authentication、SSE、More Topcoat UI components / full blocks、Toasty の集計関数対応。
 
@@ -329,6 +330,10 @@ Topcoat の設計思想自体は的確です。tokio-rs 公式であること、
 | diesel | 2.3.11 | 14,128 | 2026-07-24 | 5.88M（直近） |
 | rig-core | v0.40.0 | 8,048 | 2026-07-25 | 1.19M（直近） |
 | prisma-client-rust | — | 1,921 | 2025-03-12（アーカイブ済み） | — |
+
+### 検証済みの事項（デモ実装で実測）
+
+- **Topcoat には WebSocket も SSE も実装されていない**（2026-07-26、vendored クレート `topcoat-0.4.0` を実際に検証）。README ロードマップで両方が `- [ ]` 表記であることに加え、コード中の唯一の WebSocket 実装は `dev.rs` の dev サーバ用ライブリロード内部チャネルで公開 API ではないことを確認した。5.5節の記述はこの検証結果に基づき修正済み。
 
 ### 確認できなかった事項（憶測で埋めていません）
 
